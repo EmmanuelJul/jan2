@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Especial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            background-color: #f9f5f0;
+            font-family: 'Montserrat', sans-serif;
+            color: #4a4a4a;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+            border: 2px solid #d4af37;
+            position: relative;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            color: #d4af37;
+            font-size: 3rem;
+            margin: 0 0 10px 0;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .img-container {
+            width: 100%;
+            height: 200px;
+            background-color: #eee;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn-nav {
+            background-color: #d4af37;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 80%;
+            margin: 10px auto;
+            display: block;
+            transition: transform 0.2s;
+        }
+
+        /* --- ESTILOS DE LOS BOTONES FINALES --- */
+        #button-wrapper {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .final-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+            position: relative;
+        }
+
+        #btn-yes {
+            background-color: #d4af37;
+            color: white;
+            z-index: 10;
+        }
+
+        #btn-no {
+            background-color: #8c7b50;
+            color: white;
+            z-index: 20;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .active-section {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container fade-in">
+
+        <div id="section-1" class="active-section">
+            <h1>Menú Especial</h1>
+            <h2>I. La Entrada</h2>
+            <div class="img-container">
+                <img src="primera.jpeg" alt="Foto Juntos">
+            </div>
+            <p>Todo gran historia tiene su comienzo. Así como empezó nuestra historia...</p>
+            <button class="btn-nav" onclick="nextSection(2)">Ver el Plato Fuerte</button>
+        </div>
+
+        <div id="section-2" class="hidden">
+            <h1>Menú Especial</h1>
+            <h2>II. Plato Fuerte</h2>
+            <div class="img-container">
+                <img src="concierto.jpeg" alt="Foto Juntos en el concierto">
+            </div>
+            <p>Recuerdo claramente el día que nos conocimos, estaba tan nervioso y emocionado, en el instante que te vi
+                me enamore por completo y no pude evitar robarte nuestro primer
+                beso. Me encanta pasar tiempo contigo.</p>
+            <button class="btn-nav" onclick="nextSection(3)">Continuar...</button>
+        </div>
+
+        <div id="section-3" class="hidden">
+            <h1>Menú Especial</h1>
+            <h2>III. Un Detalle Más</h2>
+            <div class="img-container">
+                <img src="concierto_hotel.jpeg" alt="Otra foto linda">
+            </div>
+            <p>Quiero decirte que cada momento a tu lado es un regalo. No me imagino mi vida sin ti a mi lado.</p>
+            <button class="btn-nav" onclick="nextSection(4)">Ir al Postre</button>
+        </div>
+
+        <div id="section-4" class="hidden">
+            <h1>El Postre</h1>
+            <h2 style="border:none;">La pregunta final...</h2>
+
+            <p style="font-size: 1.3rem; font-weight: bold; margin: 30px 0;">
+                ¿Quieres ser mi novia? ❤️
+            </p>
+
+            <div id="button-wrapper">
+                <button id="btn-yes" class="final-btn" onclick="aceptarPropuesta()">¡SÍ, ACEPTO! 😍</button>
+                <button id="btn-no" class="final-btn" onclick="procesoNo()">Mmm, no sé...</button>
+            </div>
+        </div>
+
+        <div id="section-final" class="hidden fade-in">
+            <h1>¡Te amo con mi ser Jan!</h1>
+            <div class="img-container" style="height: 250px;">
+                <img src="elevador.jpeg" alt="Foto Juntos en el elevador">
+            </div>
+            <p style="font-size: 1.2rem; font-weight: bold;">Eres lo mejor de mi vida, gracias por existir. </p>
+            <div style="font-size: 3rem;">🥂❤️✨</div>
+        </div>
+
+    </div>
+
+    <script>
+        function nextSection(num) {
+            const currentSection = document.querySelector('.active-section');
+            if (currentSection) {
+                currentSection.classList.remove('active-section', 'fade-in');
+                currentSection.classList.add('hidden');
+            }
+            const next = document.getElementById('section-' + num);
+            if (next) {
+                next.classList.remove('hidden');
+                next.classList.add('active-section', 'fade-in');
+            }
+        }
+
+        // --- LÓGICA DEL BOTÓN NO ---
+        let clickCount = 0;
+        let modoFugitivo = false;
+
+        const btnYes = document.getElementById("btn-yes");
+        const btnNo = document.getElementById("btn-no");
+        const wrapper = document.getElementById("button-wrapper");
+
+        const frases = [
+            "¿Cómo que no? 😠",
+            "¿Segura?",
+            "Si le das que no eres gei",
+            "¡Ya en serio Jan! 😠",
+            "¡Ya no puedes darle que no! 😠"
+        ];
+
+        function procesoNo() {
+            if (modoFugitivo) {
+                moverBotonAleatoriamente();
+                return;
+            }
+
+            clickCount++;
+
+            if (clickCount <= frases.length) {
+                btnNo.innerText = frases[clickCount - 1];
+            }
+
+            let scaleNo = 1 - (clickCount * 0.1);
+            let scaleYes = 1 + (clickCount * 0.2);
+
+            btnNo.style.transform = `scale(${scaleNo})`;
+            btnYes.style.transform = `scale(${scaleYes})`;
+
+            if (clickCount >= 5) {
+                modoFugitivo = true;
+                btnNo.style.position = 'absolute';
+                btnNo.addEventListener('mouseover', moverBotonAleatoriamente);
+                moverBotonAleatoriamente();
+            }
+        }
+
+        function moverBotonAleatoriamente() {
+            const containerRect = wrapper.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+
+            const randX = Math.random() * maxX;
+            const randY = Math.random() * maxY;
+
+            btnNo.style.left = `${randX}px`;
+            btnNo.style.top = `${randY}px`;
+        }
+
+        // --- LÓGICA DEL SÍ ---
+        function aceptarPropuesta() {
+            // AHORA OCULTAMOS LA SECCIÓN 4 (porque renumeramos)
+            document.getElementById('section-4').classList.remove('active-section');
+            document.getElementById('section-4').classList.add('hidden');
+
+            const final = document.getElementById('section-final');
+            final.classList.remove('hidden');
+            final.classList.add('active-section', 'fade-in');
+
+            lanzarConfeti();
+        }
+
+        function lanzarConfeti() {
+            var duration = 3000;
+            var end = Date.now() + duration;
+            (function frame() {
+                confetti({
+                    particleCount: 5, angle: 60, spread: 55, origin: { x: 0 },
+                    colors: ['#d4af37', '#ff0000', '#ffffff']
+                });
+                confetti({
+                    particleCount: 5, angle: 120, spread: 55, origin: { x: 1 },
+                    colors: ['#d4af37', '#ff0000', '#ffffff']
+                });
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+
+</html>
